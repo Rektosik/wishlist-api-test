@@ -11,6 +11,8 @@ jobs:
     name: Tests
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      DATABASE_URL: postgresql+psycopg2://wishlist:wishlist_password@localhost:5432/wishlist_test
     services:
       postgres:
         image: postgres:16
@@ -40,8 +42,6 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run tests
-        env:
-          DATABASE_URL: postgresql+psycopg2://wishlist:wishlist_password@localhost:5432/wishlist_test
         run: |
           alembic upgrade head
           pytest
@@ -106,6 +106,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: staging
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -149,6 +151,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6

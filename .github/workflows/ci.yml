@@ -140,8 +140,7 @@ jobs:
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api-test:${IMAGE_TAG}"
           echo "Розгортаємо образ: ${IMAGE}"
-          curl --fail --silent --show-error --max-time 60 \
-            -G "${RENDER_DEPLOY_HOOK_URL}" --data-urlencode "imgURL=${IMAGE}"
+          curl --fail --silent --show-error --max-time 60 -X POST "${RENDER_DEPLOY_HOOK_URL}"
 
   migrate-production:
     name: Migrate DB (production)
@@ -184,5 +183,4 @@ jobs:
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api-test:${IMAGE_TAG}"
           echo "Розгортаємо образ: ${IMAGE}"
-          curl --fail --silent --show-error --max-time 60 \
-            -G "${RENDER_DEPLOY_HOOK_URL}" --data-urlencode "imgURL=${IMAGE}"
+          curl --fail --silent --show-error --max-time 60 -X POST "${RENDER_DEPLOY_HOOK_URL}"

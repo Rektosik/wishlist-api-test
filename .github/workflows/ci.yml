@@ -42,7 +42,9 @@ jobs:
       - name: Run tests
         env:
           DATABASE_URL: postgresql+psycopg2://wishlist:wishlist_password@localhost:5432/wishlist_test
-        run: pytest
+        run: |
+          alembic upgrade head
+          pytest
 
   docker:
     name: Docker Image (API)
@@ -95,8 +97,7 @@ jobs:
 
       - name: Compute image tag
         id: tag
-        run: |
-          echo "value=sha-${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+        run: echo "value=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
   migrate-staging:
     name: Migrate DB (staging)

@@ -75,7 +75,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/wishlist-api
+          images: ghcr.io/${{ github.repository_owner }}/wishlist-api-test
           flavor: |
             latest=false
           tags: |
@@ -138,7 +138,7 @@ jobs:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
           IMAGE_TAG: ${{ needs.docker.outputs.image_tag }}
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api:${IMAGE_TAG}"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api-test:${IMAGE_TAG}"
           echo "Розгортаємо образ: ${IMAGE}"
           curl --fail --silent --show-error --max-time 60 \
             -G "${RENDER_DEPLOY_HOOK_URL}" --data-urlencode "imgURL=${IMAGE}"
@@ -182,7 +182,7 @@ jobs:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
           IMAGE_TAG: ${{ needs.docker.outputs.image_tag }}
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api:${IMAGE_TAG}"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/wishlist-api-test:${IMAGE_TAG}"
           echo "Розгортаємо образ: ${IMAGE}"
           curl --fail --silent --show-error --max-time 60 \
             -G "${RENDER_DEPLOY_HOOK_URL}" --data-urlencode "imgURL=${IMAGE}"

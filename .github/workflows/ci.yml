@@ -50,6 +50,7 @@ docker:
       - name: Compute image tag
         id: tag
         run: echo "value=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
   migrate-staging:
     name: Migrate DB (staging)
     needs: docker
